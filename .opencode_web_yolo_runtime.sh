@@ -32,7 +32,7 @@ if [ "${#RETENTION_POLL_SECONDS}" -gt 10 ] || { [ "${#RETENTION_POLL_SECONDS}" -
 fi
 
 # Invoked indirectly by the TERM and INT traps below.
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 forward_signal() {
   local signal="$1"
   stopping=1

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 0.6.1 - Unreleased
+
+- Fix ShellCheck compatibility for the runtime supervisor's trap-invoked signal
+  handler without changing runtime behavior.
+
 ## 0.6.0 - Unreleased
 
 - Accept explicit null pagination cursor fields returned by published OpenCode
