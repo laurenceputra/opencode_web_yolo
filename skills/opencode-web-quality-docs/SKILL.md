@@ -36,6 +36,8 @@ Ensure CI validates at least:
   acceptance, including real-image v2 retention deletion and recreation persistence
 
 Prefer deterministic shell tests with clear failure messages.
+Functions invoked by shell traps can need targeted ShellCheck suppressions for
+SC2329 and SC2317. Scope the directive to the affected function.
 
 # Documentation Baseline
 
