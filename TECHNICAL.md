@@ -194,7 +194,7 @@ OpenCode install target during build:
   lookup/drift comparison but preserves compatible image versions for other rebuilds;
   an explicit pin controls the build. Direct Docker default remains 2.2.1 and uses
   the same strict canonical validation. CI matrix tests baseline and latest stable
-  2.x on PR, scheduled and manual runs. No compatibility test guarantees rollback
+  2.x only on PR and manual runs. No compatibility test guarantees rollback
   of migrated data; restore pre-upgrade backups.
 - Config/data roots remain unchanged. See [migration runbook](OPENCODE_2_MIGRATION.md)
   for stopped-writer backups, copy-first trials, background/resumable v1 history migration,
@@ -235,8 +235,12 @@ Tests and CI assert:
 - Docker image build and runtime binary presence (`gh`, `git`, `ssh`, `sqlite3`), including a successful `opencode serve --help` check.
 - Real-image CI checks public UI/bundled JS, missing/wrong API auth, `/api/info`,
   `/api/event` SSE, and session create/read after container recreation on identical
-  host-backed mounts. The Playwright-enabled image also checks browser password
-  connection and reload. This does not prove provider/model responses,
+  host-backed mounts. The Playwright-enabled image signs in through the bundled
+  UI in a fresh browser context. The baseline DOM controls use normal locator
+  actions; the canvas UI uses semantic control bounds for real mouse clicks and
+  keyboard input. The test requires signed-in UI and a successful app-initiated
+  protected `/api/project` request both after sign-in and after a full reload
+  without re-entering credentials. This does not prove provider/model responses,
   PTY interaction, TLS proxy behavior, or arbitrary historical migration correctness.
 - `tests/real_v2_retention.cjs` exercises the same API-only deletion acceptance against the CI image by default, or a published local CLI via `OPENCODE_TEST_CLI=/absolute/path/to/opencode node tests/real_v2_retention.cjs`. Local mode uses isolated HOME/XDG/workspace directories and recreates the server on identical state; it does not prove Docker ownership/entrypoint behavior. Both modes check real terminal cursor responses, preview/no marker, recursive and archived deletion, young/queued preservation and persistent markers.
 - Baseline acceptance imports a sanitized user/assistant transcript using the actual

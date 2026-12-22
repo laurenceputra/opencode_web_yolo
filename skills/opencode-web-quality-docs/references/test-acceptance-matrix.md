@@ -50,6 +50,13 @@ Use this matrix when authoring tests under `tests/`.
   cloning, wait on v2 migration completion and exact content/config/dummy-auth
   assertions, recreate v2, and prove v1 restore from untouched pre-v2 state.
 - Bound browser locator/navigation waits and the overall acceptance process.
+  Start in a fresh browser context and use the bundled password form with the
+  test password. Keep the baseline DOM path; on the Rune canvas, use semantic
+  control bounds for real mouse clicks and type into the UI with the browser
+  keyboard. Require signed-in UI and a successful app-initiated protected
+  `/api/project` request after submission and again after a full reload without
+  signing in again. Do not preload credentials or storage, intercept requests,
+  or treat disappearance of the sign-in form alone as proof.
 
 - Prefer deterministic shell tests over timing-sensitive integration flows.
 - Assert exact contract strings for security-critical behavior.
