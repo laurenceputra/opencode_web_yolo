@@ -194,7 +194,7 @@ OpenCode install target during build:
   lookup/drift comparison but preserves compatible image versions for other rebuilds;
   an explicit pin controls the build. Direct Docker default remains 2.2.1 and uses
   the same strict canonical validation. CI matrix tests baseline and latest stable
-  2.x on PR, scheduled and manual runs. No compatibility test guarantees rollback
+  2.x only on PR and manual runs. No compatibility test guarantees rollback
   of migrated data; restore pre-upgrade backups.
 - Config/data roots remain unchanged. See [migration runbook](OPENCODE_2_MIGRATION.md)
   for stopped-writer backups, copy-first trials, background/resumable v1 history migration,
